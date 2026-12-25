@@ -5,7 +5,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q KampungKu-fabric-26.4.1-source.zip -d proyek
+      - name: Ekstrak proyek
+        run: |
+          mkdir proyek
+          if ls *.xz >/dev/null 2>&1; then
+            tar -xJf *.xz -C proyek
+          else
+            unzip -q *.zip -d proyek
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
