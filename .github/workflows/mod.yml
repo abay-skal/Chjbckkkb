@@ -8,11 +8,10 @@ jobs:
       - name: Ekstrak proyek
         run: |
           mkdir proyek
-          if ls *.xz >/dev/null 2>&1; then
-            tar -xJf *.xz -C proyek
-          else
-            unzip -q *.zip -d proyek
-          fi
+          unzip -q *.zip -d proyek
+      - name: Perbaiki kode
+        run: |
+          sed -i 's/player\.drop(result, false);/net.minecraft.world.level.block.Block.popResource(level, pos, result);/' proyek/src/main/java/id/kampungku/Interactions.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
